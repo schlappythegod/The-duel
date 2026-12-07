@@ -1,0 +1,3 @@
+(async()=>{const ks=['p','m','s','b','j','c','d'],Z=4;const c=document.createElement('canvas');c.width=(18*16+20)*Z/2+40;c.height=(26*7+20)*Z/2*2;const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.fillStyle='#3a4a38';g.fillRect(0,0,c.width,c.height);
+ks.forEach((k,row)=>{const H=mkHero(k);let col=0;['f','b','s','r'].forEach(v=>{H[v].forEach((im,fi)=>{g.drawImage(im,10+col*18*Z/1.6,10+row*26*Z/1.6,18*Z/1.6,26*Z/1.6);col++})})});
+document.body.innerHTML='';document.body.style.background='#000';c.style.width=c.width+'px';document.body.appendChild(c);await new Promise(r=>setTimeout(r,100));await snap('sheet');return [c.width,c.height]})()

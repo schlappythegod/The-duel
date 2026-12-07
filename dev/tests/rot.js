@@ -1,0 +1,13 @@
+const pp=require('puppeteer-core');
+(async()=>{const b=await pp.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});const p=await b.newPage();await p.setViewport({width:390,height:844,hasTouch:true,isMobile:true});
+const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto('file:///home/claude/duell/index.html');const sl=ms=>new Promise(r=>setTimeout(r,ms));const ev=s=>p.evaluate(s);await sl(400);
+await ev("MODE='world';go('pick');newRun('d');");await sl(200);await ev("if(state=='cut')skp.click()");await sl(400);
+await ev("RN.ow.fb={f2:1,f3:1};enterFight('mb',WBA.find(a=>a.ix==1))");await sl(300);await ev("if(state=='cut')skp.click()");await sl(800);
+const st=()=>ev("JSON.stringify({s:state,W,H,P:[Math.round(P.x),Math.round(P.y)],B:[Math.round(B.x),Math.round(B.y)],LAND})");
+console.log('portrait fight',await st());
+await p.setViewport({width:844,height:390,hasTouch:true,isMobile:true});await sl(600);console.log('landscape fight',await st());await p.screenshot({path:'/tmp/rot_l.png'});
+await p.setViewport({width:390,height:844,hasTouch:true,isMobile:true});await sl(600);console.log('back portrait',await st());await p.screenshot({path:'/tmp/rot_p.png'});
+await ev("hitBoss(99999)");await sl(2500);console.log('after kill',await ev("state"));await ev("wHandle('lw')");await sl(400);
+await p.setViewport({width:844,height:390,hasTouch:true,isMobile:true});await sl(600);console.log('world landscape',await ev("JSON.stringify({s:state,W,H,OW,cam:[Math.round(camX),Math.round(camY)],P:[Math.round(P.x),Math.round(P.y)]})"));
+await p.screenshot({path:'/tmp/rot_w.png'});
+console.log('errors',errs.join(' | ')||'none');await b.close()})();

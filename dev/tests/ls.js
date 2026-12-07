@@ -1,0 +1,1 @@
+const puppeteer=require('puppeteer');(async()=>{const b=await puppeteer.launch({args:['--no-sandbox']});const p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file:///home/claude/duell/index.html');await new Promise(r=>setTimeout(r,800));console.log(await p.evaluate(()=>BS.map((d,i)=>i+':'+d.n+(d.mini?'*':'')).join(' | ')));await b.close()})();

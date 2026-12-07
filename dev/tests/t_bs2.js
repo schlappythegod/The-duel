@@ -1,0 +1,1 @@
+(async()=>{return BS.map(function(D,i){return i+' '+D.n+' wl='+D.wl+' st='+(D.st||0)+' ec='+D.ec+' b='+[D.b1,D.b2,D.b3].join(',')+' fly='+(D.fly||0)+' kite='+(D.kite||0)+' wp='+(D.wp||'')+' f2='+(D.f2||'')+' sub2='+(D.sub2||'')+' fa='+(D.fa||'')})})()

@@ -1,0 +1,1 @@
+(async()=>{const sl=ms=>new Promise(r=>setTimeout(r,ms));MODE='world';go('pick');newRun('p');let n=0;while(state=='cut'&&n<60){cutTap();n++}await sl(1200);await snap('a');let g=WNP.find(x=>x.id=='ger');P.x=g.x;P.y=g.y+10;await sl(500);doAct(IA);await sl(300);await snap('b');return 1})()
