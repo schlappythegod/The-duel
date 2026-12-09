@@ -89,7 +89,7 @@ function evPick(){var cave=WB.r==CAVE_RI,L=[],s=0;for(var k in EVD){var D=EVD[k]
 function evStart(k){var D=EVD[k];if(!D||!P||!RN.ow||!OW||state!='play'||EV)return 0;var E={k:k,t:D.d,d:D.d,en:[],n:0};EV=E;var ok=0;try{ok=D.st(E)}catch(er){ok=0}
  if(!ok){E.en.forEach(evDel);EV=null;return 0}
  EVLAST=k;RN.evs=RN.evs||{};RN.evs[k]=(RN.evs[k]||0)+1;
- evMsg('<div class=evb style="--c:'+D.c+'"><i>Ereignis</i><b>'+D.n+'</b>'+(E.s?'<span>'+E.s+'</span>':'')+'<small>'+D.x+' · '+fmt(D.d)+'</small></div>',3.6);
+ evMsg('<div class=evb style="--c:'+D.c+'"><i>Ereignis</i><b>'+(E.nm||D.n)+'</b>'+(E.s?'<span>'+E.s+'</span>':'')+'<small>'+D.x+' · '+fmt(D.d)+'</small></div>',3.6);
  snd(70,1.3,'sawtooth',.06,45);snd(440,.7,'triangle',.05,220);setTimeout(function(){snd(660,.5,'triangle',.04,330)},180);tip('ev');return 1}
 function evEnd(ok,txt){var E=EV;if(!E)return;var D=EVD[E.k];EV=null;try{if(D.end)D.end(E,ok)}catch(er){}E.en.forEach(evDel);EVXM=1;EVQ.t=110+Math.random()*100;
  if(ok!==2){if(txt)evMsg(txt,3.6);else evMsg(evBan('#a89a8a',E.endT||D.endT||D.n,''),2.2)}if(ok===1)snd(520,.5,'triangle',.07,1040);if(RN)save()}
@@ -182,7 +182,7 @@ var _xDM=drawMap;drawMap=function(){_xDM();try{var ms=LAND?H-18:Math.min(W-6,Mat
 /* Ereignis-Anzeige (oben links unter der Karte) */
 function evChip(){if(!EVCE){EVCE=document.createElement('div');EVCE.id='evc';cv.parentNode.appendChild(EVCE)}
  var on=!!(EV&&OW&&state=='play'&&!MAPO&&MODE=='world');if(!on){if(EVCE.style.display!='none')EVCE.style.display='none';return}
- var D=EVD[EV.k],h='<b>'+D.n+'</b> <span>'+fmt(Math.max(0,EV.t))+'</span><br><small>'+(D.g?D.g(EV):'')+'</small>';if(EVCE._h!==h){EVCE._h=h;EVCE.innerHTML=h}
+ var D=EVD[EV.k],h='<b>'+(EV.nm||D.n)+'</b> <span>'+fmt(Math.max(0,EV.t))+'</span><br><small>'+(D.g?D.g(EV):'')+'</small>';if(EVCE._h!==h){EVCE._h=h;EVCE.innerHTML=h}
  if(EVCE._c!==D.c){EVCE._c=D.c;EVCE.style.setProperty('--c',D.c)}if(EVCE.style.display!='block')EVCE.style.display='block';
  var fs=Math.max(10,(LAND?3.1:3.3)*S)+'px',tp=(mp&&mp.offsetHeight?mp.offsetTop+mp.offsetHeight+3*S:46*S)+'px',lf=(2*S)+'px';if(EVCE._f!==fs){EVCE._f=fs;EVCE.style.fontSize=fs}if(EVCE._t!==tp){EVCE._t=tp;EVCE.style.top=tp}if(EVCE._l!==lf){EVCE._l=lf;EVCE.style.left=lf}}
 /* ---------- Mutierte Bosse (Neues Spiel+ und Echos) ---------- */
