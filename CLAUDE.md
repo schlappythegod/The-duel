@@ -9,7 +9,13 @@ Samsung-Handy. Er schreibt Englisch oder Deutsch; im Spiel bleibt alles Deutsch.
   `sw.js` (Offline-Dienst, Version im Cache-Namen), Symbole. Nie von Hand bearbeiten – wird gebaut.
 - `dev/duell/` = Quellen:
   - `orig.html` (Grundspiel) + `patch_a.py` … `patch_e.py` (Textersetzungen auf orig.html)
-  - `w1_data.js` … `w28_app.js` (Module, in `build.py` in Reihenfolge eingefügt; spätere Module überschreiben/umhüllen frühere Funktionen)
+  - `w1_data.js` … `w30_events.js` (Module, in `build.py` in Reihenfolge eingefügt; spätere Module überschreiben/umhüllen frühere Funktionen)
+  - `w29_variety.js`: Zufallswelt pro neuem Spiel/NG+ (`RN.ow.seed`; Saat 0 = alte Ursprungswelt für alte Spielstände),
+    Waffen-Eigenschaften (`RN.wt`) + Umschmieden am Schrein (XP oder Wandelrune `RN.rn`), Pfade/Perks alle 3 Level (`RN.pk`),
+    Schwüre beim Start/NG+ (`RN.oath`), NG+ auch am Schrein nach dem Sieg, Bodenbeute (`LDR`).
+  - `w30_events.js`: Zufalls-Ereignisse in der Welt (`EVD`: Blutmond, Phantom, Glutdieb, Händlerin Selka, Sternschnuppe,
+    Nebelsturm, Hüter-Echo, Glutregen, Hilferuf) und mutierte Bosse im NG+ (`RN.mut`, `MUT`, `MSIG`).
+    Test-Hilfen in der Konsole: `evStart('blut')`, `EVQ.t=1` (nächstes Ereignis sofort).
   - `build.py` → `dev/duell/index.html` (Fassung für das claude.ai-Artefakt)
   - `pwa_build.py` → `dev/duell/app/` (PWA-Fassung mit Manifest, `window.DUELL_PWA=1`, `DUELL_VER`)
   - `mkicons.py` (Pixel-Symbol „Aschenritter“), `deploy.sh` (bauen, kopieren, committen, pushen)
@@ -18,7 +24,7 @@ Samsung-Handy. Er schreibt Englisch oder Deutsch; im Spiel bleibt alles Deutsch.
 
 ## Bauen & veröffentlichen
 1. Arbeitsordner anlegen: `cp -r dev/duell /home/claude/duell && cp -r dev/tests /home/claude/tests && (cd /home/claude/tests && npm i)`
-2. Ändern in `/home/claude/duell` (neue Funktionen am besten als neues Modul `w29_….js`, in `build.py` eintragen).
+2. Ändern in `/home/claude/duell` (neue Funktionen am besten als neues Modul `w31_….js`, in `build.py` eintragen).
 3. Testen (Tests mit `../duell/index.html`).
 4. `SITE=<Pfad dieses Repos> sh /home/claude/duell/deploy.sh "Beschreibung"` – baut, kopiert App + Quellen,
    pusht `main` **und** `main:gh-pages` (Pages veröffentlicht vom Zweig gh-pages).
@@ -31,3 +37,5 @@ Die App holt sich neue Versionen selbst (Netz zuerst, offline aus dem Speicher) 
 - Einheitlicher Dark-Fantasy-Pixelstil; Held = „Aschenritter“ (eigenes Design, keine fremden Figuren nachbauen).
 - Vor größeren Umbauten kurz Meinung sagen und offene Fragen stellen, dann umsetzen.
 - Spielstände: `localStorage` (`duell_save` u. a.); Übertragen über ⚙ → System → Spielstand exportieren/importieren.
+- Spiel soll lange motivieren und **schwer** bleiben (Tage/Wochen): Belohnungen an `cost()` koppeln, Ereignis-Gegner eine Stufe härter.
+- Wunsch-Schwerpunkt: Zufalls-Ereignisse. Neue Ereignisse als Eintrag in `EVD` (w30) ergänzen.

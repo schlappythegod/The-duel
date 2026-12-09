@@ -24,7 +24,7 @@ var _wFO=fixOW;fixOW=function(o){var gw=o&&o.fgw,a0=o&&o.fg;o=_wFO(o);if(gw!=FGW
 var _wNO=newOW;newOW=function(){var o=_wNO();o.fgw=FGW;return o};
 /* ---------- Höhlen-Generator ---------- */
 var CAV={done:0,nodes:[],hub:null,ent:[],boss:null,cry:[],ex:[],alt:null,fb0:0};
-function wgCave(N){var ri=CAVE_RI,NN=N*N,i,x,y,q,rnd=srng(9917);var isC=function(j){return RGN[j]==ri};
+function wgCave(N){var ri=CAVE_RI,NN=N*N,i,x,y,q,rnd=srng(9917^WSALT);var isC=function(j){return RGN[j]==ri};
  // Tiefe (Abstand zum Rand der Höhlenregion)
  var D=new Int16Array(NN).fill(-1),Q=new Int32Array(NN),qh=0,qt=0;
  for(i=0;i<NN;i++)if(!isC(i)){D[i]=0;Q[qt++]=i}
@@ -54,7 +54,7 @@ function wgCave(N){var ri=CAVE_RI,NN=N*N,i,x,y,q,rnd=srng(9917);var isC=function
  if(!CAV.fb0){CAV.fb0=1;var side=nodes.filter(function(n){return !n.boss&&n.p!==hub&&ent.every(function(e){return e.n!==n.p})}).sort(function(a,b){return b.r-a.r});
   if(side[0])FBD.push([6,side[0].p[0],side[0].p[1]]);if(side[1])FBD.push([7,side[1].p[0],side[1].p[1]])}}
 function wgSeeds(N){var L=[];if(!CAV.hub)return L;L.push(CAV.hub[1]*N+CAV.hub[0]);CAV.nodes.forEach(function(n){L.push(n.p[1]*N+n.p[0])});return L}
-function wgPost(N,snap){var rnd=srng(4411),ri=CAVE_RI;CAV.ex=[];CAV.cry=[];
+function wgPost(N,snap){var rnd=srng(4411^WSALT),ri=CAVE_RI;CAV.ex=[];CAV.cry=[];
  // Eingänge: außen nächstes erreichbares Feld außerhalb der Höhle, innen die Eingangskammer
  CAV.ent.forEach(function(e,k){var best=null,bd=1e9;for(var yy=e.o[1]-26;yy<=e.o[1]+26;yy++)for(var xx=e.o[0]-26;xx<=e.o[0]+26;xx++){if(xx<3||yy<3||xx>N-4||yy>N-4)continue;var j=yy*N+xx;if(RGN[j]==ri||!RCH[j]||SOL[j]||TM[j]==1)continue;var d=Math.hypot(xx-e.n[0],yy-e.n[1]);if(d<bd){bd=d;best=[xx,yy]}}
   if(best)CAV.ex.push({k:k,ox:best[0]*8+4,oy:best[1]*8+4,ix:e.n[0]*8+4,iy:e.n[1]*8+4,n:['Westgang','Nordgang','Kluft'][k]})});

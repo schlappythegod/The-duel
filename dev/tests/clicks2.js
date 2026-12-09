@@ -6,7 +6,7 @@ const sl=ms=>new Promise(r=>setTimeout(r,ms));const ev=s=>p.evaluate(s);const pr
 await p.screenshot({path:'/tmp/'+pre+'_title.png'});
 await p.tap('[data-k=world]');await sl(300);await p.screenshot({path:'/tmp/'+pre+'_pick.png'});
 await p.tap('[data-k=c_s]');await sl(200);
-await p.tap('[data-k=go_]');await sl(1500);console.log('after go:',await ev('state+" "+(CUT&&CUT.k)'));
+await p.tap('[data-k=go_]');await sl(600);console.log('oath screen:',await ev('state'));await p.screenshot({path:'/tmp/'+pre+'_oath.png'});await p.tap('[data-k=oa_go]');await sl(1500);console.log('after go:',await ev('state+" "+(CUT&&CUT.k)'));
 await p.screenshot({path:'/tmp/'+pre+'_intro.png'});
 // tap canvas a few times: should advance shots, not crash
 for(let i=0;i<3;i++){await p.tap('canvas');await sl(500)}console.log('shot idx',await ev('CUT&&CUT.i'));

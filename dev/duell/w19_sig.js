@@ -48,7 +48,7 @@ var SIG={
  20:[{n:'Pollenwolke',w:.7,g:function(){for(var i=-1;i<2;i++){var a=aimP()+i*.6;Pj({x:B.x,y:B.y,vx:Math.cos(a)*26,vy:Math.sin(a)*26,hm:.6,pi:1,r:9,dm:12,sk:'gas',col:'210,235,100',l:4.5})}return 1.2}}],
  21:[{n:'Speerhagel',w:.7,g:function(){for(var i=0;i<10;i++)later(i*.07,function(){var x=cX(P.x+(Math.random()-.5)*70),y=cY(P.y+(Math.random()-.5)*60);Zn({x:x-Math.cos(1.2)*30,y:y-Math.sin(1.2)*30,sh:'l',a:1.2,len:60,w:4,t:.45,dm:18,col:'170,230,255'})});return 1.3}}],
  22:[{n:'Aschefontäne',w:.6,g:function(){for(var i=0;i<3;i++)later(i*.38,function(){Zn({x:P.x,y:P.y,r:14,t:.5,dm:22,ln:1.2,col:'170,160,150'})});return 1.6}}]};
-function sigPick(sp,fast){var L=SIG[B.ix];if(!L||!B.D||OW)return 0;if((B.wsg||0)>=(L.length<2?1:2)||Math.random()>(B.D.mini?.45:B.p3?.75:B.ix==23?.62:.55)){B.wsg=0;return 0}B.wsg=(B.wsg||0)+1;var c=L.filter(function(s){return s!==B.sg});if(!c.length)c=L;var s=c[Math.floor(Math.random()*c.length)];
+function sigPick(sp,fast){var L=B.mx||SIG[B.ix];if(!L||!B.D||OW)return 0;if((B.wsg||0)>=(L.length<2?1:2)||Math.random()>(B.D.mini?.45:B.p3?.75:B.ix==23?.62:.55)){B.wsg=0;return 0}B.wsg=(B.wsg||0)+1;var c=L.filter(function(s){return s!==B.sg});if(!c.length)c=L;var s=c[Math.floor(Math.random()*c.length)];
  B.sg=s;B.kind=99;B.lk=99;B.n=1;B.st='wind';B.ls=0;B.as=0;B.T0=B.t=s.w*(fast?.7:1)/sp;var ax=P.x-B.x,ay=P.y-B.y,al=Math.hypot(ax,ay)||1;B.dx=ax/al;B.dy=ay/al;B.tx=B.x;B.ty=B.y;SGN={n:s.n,t:1.4};snd(110,.35,'triangle',.06,80);return 1}
 var SGH=0;function sHurt(d){if(SGH>=2)return;var h=P.hp;hurt(d);if(P.hp<h)SGH++}
 function sigGo(sp){SGH=0;var s=B.sg,r=1;try{r=s.g(B.p2||((RN&&RN.ng)>0)||B.ix==23)}catch(e){}B.st='rec';B.t=r/sp}

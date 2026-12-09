@@ -5,7 +5,7 @@ function srng(s){return function(){s=(s+0x6D2B79F5)|0;var t=Math.imul(s^(s>>>15)
 function ci(h){var n=parseInt(h.slice(1),16);return (0xff000000|((n&255)<<16)|(n&0xff00)|((n>>16)&255))>>>0}
 function shI(c,f){var r=Math.min(255,(c&255)*f|0),g=Math.min(255,(c>>8&255)*f|0),b=Math.min(255,(c>>16&255)*f|0);return (0xff000000|(b<<16)|(g<<8)|r)>>>0}
 function mixI(a,b,t){var r=(a&255)*(1-t)+(b&255)*t,g=(a>>8&255)*(1-t)+(b>>8&255)*t,bb=(a>>16&255)*(1-t)+(b>>16&255)*t;return (0xff000000|((bb|0)<<16)|((g|0)<<8)|(r|0))>>>0}
-function genWorld(){if(TM)return;var N=WN,NN=N*N,i,x,y,r,k,j,t,rnd=srng(7331);
+function genWorld(){if(TM)return;var N=WN,NN=N*N,i,x,y,r,k,j,t,rnd=srng(7331^WSALT);
  TM=new Uint8Array(NN);OB=new Uint8Array(NN);RGN=new Uint8Array(NN);R2=new Uint8Array(NN);BR=new Uint8Array(NN);KC=new Uint8Array(NN);FOGB=new Int8Array(NN);FOGB.fill(-1);
  WS=[];WNP=[];WFB=[];WBA=[];WI=[];WEN=[];WDE=[];
  RG.forEach(function(g){g.P=g.p.map(ci)});
