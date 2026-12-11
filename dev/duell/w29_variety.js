@@ -8,13 +8,13 @@ function shuf(a,r){r=r||Math.random;for(var i=a.length-1;i>0;i--){var j=Math.flo
 var _vHS=hsh;hsh=function(x,y,s){return _vHS(x,y,(WSALT&&s!==11&&s!==12)?s+WSALT:s)};
 var _vNO=newOW;newOW=function(){var o=_vNO();o.seed=1+Math.floor(Math.random()*2000000000);return o};
 var _vFO=fixOW;fixOW=function(o){var had=!!o&&o.seed!=null;o=_vFO(o);if(!had)o.seed=0;return o};
-function rgAt(x,y){var wx=x+(vn(x/21,y/21,11)-.5)*30,wy=y+(vn(x/21,y/21,12)-.5)*30,b=1e9,ri=0;for(var k=0;k<RG.length;k++){var g=RG[k],d=Math.hypot(wx-g.c[0],wy-g.c[1])*(g.w||1);if(d<b){b=d;ri=k}}return ri}
+function rgAt(x,y){var wx=x+(vn(x/(21*WK),y/(21*WK),11)-.5)*30*WK,wy=y+(vn(x/(21*WK),y/(21*WK),12)-.5)*30*WK,b=1e9,ri=0;for(var k=0;k<RG.length;k++){var g=RG[k],d=Math.hypot(wx-g.c[0],wy-g.c[1])*(g.w||1);if(d<b){b=d;ri=k}}return ri}
 var FBR=null;
 function fbShuffle(sd){var r=srng(sd^0x9e3779),N=WN,L=FBD.map(function(f,k){var ri=rgAt(f[1],f[2]);return{k:k,ri:ri,t:RG[ri].t}}),G={};
  L.forEach(function(o){var g=o.t<=1?'a':o.t==2?'b':'c';(G[g]=G[g]||[]).push(o)});
  for(var g in G){var A=G[g],ids=shuf(A.map(function(o){return FBD[o.k][0]}),r);A.forEach(function(o,i){FBD[o.k][0]=ids[i]})}
- L.forEach(function(o){var f=FBD[o.k];for(var q=0;q<14;q++){var x=Math.round(f[1]+(r()-.5)*20),y=Math.round(f[2]+(r()-.5)*20),bad=0;if(x<6||y<6||x>N-7||y>N-7||rgAt(x,y)!=o.ri)continue;
-  SHR.forEach(function(s){if(Math.hypot(s[2]-x,s[3]-y)<9)bad=1});ARN.forEach(function(a){if(Math.hypot(a[1]-x,a[2]-y)<13)bad=1});if(Math.hypot(x-100,y-88)<24)bad=1;
+ L.forEach(function(o){var f=FBD[o.k];for(var q=0;q<14;q++){var x=Math.round(f[1]+(r()-.5)*20*WK),y=Math.round(f[2]+(r()-.5)*20*WK),bad=0;if(x<6||y<6||x>N-7||y>N-7||rgAt(x,y)!=o.ri)continue;
+  SHR.forEach(function(s){if(Math.hypot(s[2]-x,s[3]-y)<9)bad=1});ARN.forEach(function(a){if(Math.hypot(a[1]-x,a[2]-y)<13)bad=1});if(Math.hypot(x-TX,y-TY)<24)bad=1;
   NPD.forEach(function(n){if(Math.hypot(n.x-x,n.y-y)<8)bad=1});FBD.forEach(function(h,k2){if(k2!=o.k&&Math.hypot(h[1]-x,h[2]-y)<10)bad=1});if(!bad){f[1]=x;f[2]=y;break}}});
  FBR=L.map(function(o){return o.ri})}
 var _vGW=genWorld;genWorld=function(){var sd=(RN&&RN.ow&&RN.ow.seed)|0;if(TM&&sd===WGS)return;

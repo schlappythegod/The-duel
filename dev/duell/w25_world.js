@@ -33,10 +33,10 @@ function wgCave(N){var ri=CAVE_RI,NN=N*N,i,x,y,q,rnd=srng(9917^WSALT);var isC=fu
  for(i=0;i<NN;i++)if(isC(i)){TM[i]=6;OB[i]=0}
  function carve(cx,cy,r,kc){for(var yy=Math.floor(cy-r);yy<=cy+r;yy++)for(var xx=Math.floor(cx-r);xx<=cx+r;xx++){if(xx<3||yy<3||xx>N-4||yy>N-4)continue;var j=yy*N+xx;if(!isC(j)||D[j]<3)continue;if(Math.hypot(xx+.5-cx,yy+.5-cy)>r)continue;TM[j]=0;OB[j]=0;if(kc)KC[j]=1}}
  function near(px,py,mind){var best=null,bd=1e9;for(var yy=py-30;yy<=py+30;yy++)for(var xx=px-30;xx<=px+30;xx++){if(xx<3||yy<3||xx>N-4||yy>N-4)continue;var j=yy*N+xx;if(!isC(j)||D[j]<mind)continue;var d=Math.hypot(xx-px,yy-py);if(d<bd){bd=d;best=[xx,yy]}}return best}
- var hub=near(234,234,9)||near(234,234,5),nodes=[],ent=[];if(!hub)return;
- [[192,236],[236,192],[204,204]].forEach(function(p,k){var n=near(p[0],p[1],5);if(n){ent.push({n:n,o:p,k:k})}});
+ var hub=near(KX(234),KX(234),9)||near(KX(234),KX(234),5),nodes=[],ent=[];if(!hub)return;
+ [[192,236],[236,192],[204,204]].map(function(p){return[KX(p[0]),KX(p[1])]}).forEach(function(p,k){var n=near(p[0],p[1],5);if(n){ent.push({n:n,o:p,k:k})}});
  nodes.push({p:hub,r:6});ent.forEach(function(e){nodes.push({p:e.n,r:3.6})});
- for(q=0;q<300&&nodes.length<15;q++){x=3+Math.floor(rnd()*(N-6));y=3+Math.floor(rnd()*(N-6));i=y*N+x;if(!isC(i)||D[i]<6)continue;var ok=1;nodes.forEach(function(n){if(Math.hypot(n.p[0]-x,n.p[1]-y)<12)ok=0});if(ok)nodes.push({p:[x,y],r:3+rnd()*3})}
+ for(q=0;q<400&&nodes.length<20;q++){x=3+Math.floor(rnd()*(N-6));y=3+Math.floor(rnd()*(N-6));i=y*N+x;if(!isC(i)||D[i]<6)continue;var ok=1;nodes.forEach(function(n){if(Math.hypot(n.p[0]-x,n.p[1]-y)<12*WK)ok=0});if(ok)nodes.push({p:[x,y],r:3+rnd()*3})}
  // Bosskammer = tiefster, entferntester Punkt
  var bb=null,bs=-1;for(q=0;q<400;q++){x=3+Math.floor(rnd()*(N-6));y=3+Math.floor(rnd()*(N-6));i=y*N+x;if(!isC(i)||D[i]<10)continue;var s=Math.hypot(x-hub[0],y-hub[1])+D[i]*2;if(s>bs){bs=s;bb=[x,y]}}
  if(bb)nodes.push({p:bb,r:7.5,boss:1});
@@ -44,7 +44,7 @@ function wgCave(N){var ri=CAVE_RI,NN=N*N,i,x,y,q,rnd=srng(9917^WSALT);var isC=fu
  // Tunnel: jeder Knoten zum nächsten bereits verbundenen
  function tunnel(a,b){var L=Math.hypot(b[0]-a[0],b[1]-a[1])||1,nx=-(b[1]-a[1])/L,ny=(b[0]-a[0])/L;for(var s=0;s<=L;s+=.4){var u=s/L,w=(vn(a[0]*.21+s*.11,a[1]*.21,71)-.5)*7*Math.sin(u*Math.PI);carve(a[0]+(b[0]-a[0])*u+nx*w+.5,a[1]+(b[1]-a[1])*u+ny*w+.5,1.9,1)}}
  var con=[nodes[0]];for(q=1;q<nodes.length;q++){var n=nodes[q];if(n.boss)continue;var bn2=null,bd2=1e9;con.forEach(function(c){var d=Math.hypot(c.p[0]-n.p[0],c.p[1]-n.p[1]);if(d<bd2){bd2=d;bn2=c}});tunnel(bn2.p,n.p);con.push(n)}
- for(q=0;q<3;q++){var a2=con[1+Math.floor(rnd()*(con.length-1))],b2=con[1+Math.floor(rnd()*(con.length-1))];if(a2!==b2&&Math.hypot(a2.p[0]-b2.p[0],a2.p[1]-b2.p[1])<40)tunnel(a2.p,b2.p)}
+ for(q=0;q<3;q++){var a2=con[1+Math.floor(rnd()*(con.length-1))],b2=con[1+Math.floor(rnd()*(con.length-1))];if(a2!==b2&&Math.hypot(a2.p[0]-b2.p[0],a2.p[1]-b2.p[1])<40*WK)tunnel(a2.p,b2.p)}
  if(bb){var bn3=null,bd3=1e9;con.forEach(function(c){var d=Math.hypot(c.p[0]-bb[0],c.p[1]-bb[1]);if(d<bd3){bd3=d;bn3=c}});tunnel(bn3.p,bb)}
  // kleine Wasserbecken
  nodes.forEach(function(n,k){if(k>4&&!n.boss&&n.r>4.5&&rnd()<.5){var wx=n.p[0]+2,wy=n.p[1]-1;for(var yy=wy-1;yy<=wy+1;yy++)for(var xx=wx-2;xx<=wx+1;xx++){var j=yy*N+xx;if(TM[j]==0&&D[j]>=4)TM[j]=2}}});
@@ -56,7 +56,7 @@ function wgCave(N){var ri=CAVE_RI,NN=N*N,i,x,y,q,rnd=srng(9917^WSALT);var isC=fu
 function wgSeeds(N){var L=[];if(!CAV.hub)return L;L.push(CAV.hub[1]*N+CAV.hub[0]);CAV.nodes.forEach(function(n){L.push(n.p[1]*N+n.p[0])});return L}
 function wgPost(N,snap){var rnd=srng(4411^WSALT),ri=CAVE_RI;CAV.ex=[];CAV.cry=[];
  // Eingänge: außen nächstes erreichbares Feld außerhalb der Höhle, innen die Eingangskammer
- CAV.ent.forEach(function(e,k){var best=null,bd=1e9;for(var yy=e.o[1]-26;yy<=e.o[1]+26;yy++)for(var xx=e.o[0]-26;xx<=e.o[0]+26;xx++){if(xx<3||yy<3||xx>N-4||yy>N-4)continue;var j=yy*N+xx;if(RGN[j]==ri||!RCH[j]||SOL[j]||TM[j]==1)continue;var d=Math.hypot(xx-e.n[0],yy-e.n[1]);if(d<bd){bd=d;best=[xx,yy]}}
+ CAV.ent.forEach(function(e,k){var best=null,bd=1e9;for(var yy=e.o[1]-36;yy<=e.o[1]+36;yy++)for(var xx=e.o[0]-36;xx<=e.o[0]+36;xx++){if(xx<3||yy<3||xx>N-4||yy>N-4)continue;var j=yy*N+xx;if(RGN[j]==ri||!RCH[j]||SOL[j]||TM[j]==1)continue;var d=Math.hypot(xx-e.n[0],yy-e.n[1]);if(d<bd){bd=d;best=[xx,yy]}}
   if(best)CAV.ex.push({k:k,ox:best[0]*8+4,oy:best[1]*8+4,ix:e.n[0]*8+4,iy:e.n[1]*8+4,n:['Westgang','Nordgang','Kluft'][k]})});
  // Kristalle an Höhlenwänden
  for(var y=3;y<N-3;y++)for(var x=3;x<N-3;x++){var j=y*N+x;if(RGN[j]!=ri||TM[j]!=0||OB[j]||KC[j])continue;if(TM[j-N]!=6)continue;if(rnd()<.16)CAV.cry.push({x:x*8+4,y:y*8+5,c:rnd()<.65?0:1,s:1+(rnd()*3|0)})}

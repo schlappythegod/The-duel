@@ -1,6 +1,8 @@
+function KX(v){return Math.round(v*WK)}
+function KP(x,y){if(Math.hypot(x-100,y-88)<21)return[TX+(x-100),TY+(y-88)];return[KX(x),KX(y)]}
 /* ===================== OFFENE WELT · KAMPF-FX ===================== */
 var act=document.getElementById('act'),mp=document.getElementById('mp');
-var WN=260,WW=2080,WH=2080,FGW=33,TM=null,OB,RGN,R2,BR,SOL,FOGB,RCH,KC,GCV,MCV,TRS={},PIL=null,OW=0,camX=0,camY=0,XW=128,YH=200,Y0=20,MAPO=0,AGG=0,IA=null,GLC=0,
+var WK=1.4,WN=364,WW=2912,WH=2912,FGW=46,TX=140,TY=123,TM=null,OB,RGN,R2,BR,SOL,FOGB,RCH,KC,GCV,MCV,TRS={},PIL=null,OW=0,camX=0,camY=0,XW=128,YH=200,Y0=20,MAPO=0,AGG=0,IA=null,GLC=0,
  WB={r:-1,mt:0,fq:0,lt:{},ct:[0,0,0,0],lf:4,fl:0},WS=[],WNP=[],WFB=[],WBA=[],WI=[],WEN=[],WDE=[],WENL=[],SEAL={x:804,y:850},CSH=null,TN=null,ES=0,MBK='lvl',
  sl=[],wv=[],ck=[],gh=[],pl=[],SPC=null,CRT=0,PHV=0,TF=[1.8,2.8,4.2,5.8,7.6],TDM=[1.15,1.45,1.8,2.2,2.6],MEL={3:1,6:1,11:1,26:1},
  WDB={n:'',dm:1,r:1,hp:1,mv:[0],m2:[0],map:['.'],sc:1,e1:0,e2:0,er:0,ec:'#fff',wl:0,pal:{}};

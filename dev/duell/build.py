@@ -26,7 +26,7 @@ s=s.replace("</style>",CSSD+CSSE+"</style>",1)
 for nm in ['cutPortrait','cutTap','cutUp','drawCut','drawP2','drawW','endCut','startCut','allyUp']:
     assert s.count('function '+nm+'(')==1,nm
     s=s.replace('function '+nm+'(','function '+nm+'_o(')
-code=''.join(open(p).read()+'\n' for p in ['w1_data.js','w2_gen.js','w3_paint.js','w4_logic.js','w5_draw.js','w6_fx.js','w7_hero.js','w8_light.js','w9_gfx.js']+[p for p in ['w10_cut.js','w10b_cut.js','w11_ui.js','w12_art.js','w12b_bosses.js','w13_cine.js','w14_admin.js','w15_spirit.js','w16_hires.js','w17_faith.js','w18_npc.js','w19_sig.js','w20_anime.js','w21_scenes.js','w22_fix.js','w23_polish.js','w24_ui.js','w25_world.js','w26_endgame.js','w27_weapons.js','w28_app.js','w29_variety.js','w30_events.js','w31_lore.js','w32_war.js','w33_god.js'] if __import__('os').path.exists(p)])
+code=''.join(open(p).read()+'\n' for p in ['w1_data.js','w2_gen.js','w3_paint.js','w4_logic.js','w5_draw.js','w6_fx.js','w7_hero.js','w8_light.js','w9_gfx.js']+[p for p in ['w10_cut.js','w10b_cut.js','w11_ui.js','w12_art.js','w12b_bosses.js','w13_cine.js','w14_admin.js','w15_spirit.js','w16_hires.js','w17_faith.js','w18_npc.js','w19_sig.js','w20_anime.js','w21_scenes.js','w22_fix.js','w23_polish.js','w24_ui.js','w25_world.js','w25b_scale.js','w26_endgame.js','w27_weapons.js','w28_app.js','w29_variety.js','w30_events.js','w31_lore.js','w32_war.js','w33_god.js','w34_hires.js'] if __import__('os').path.exists(p)])
 anchor="reset();go('title');"
 assert s.count(anchor)==1
 s=s.replace(anchor,code+"fit();\n"+anchor)

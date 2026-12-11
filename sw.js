@@ -1,5 +1,5 @@
-/* Das Duell – Offline-Dienst. Version: 2026-12-11-2349 */
-const V = 'duell-2026-12-11-2349';
+/* Das Duell – Offline-Dienst. Version: 2026-12-11-2359 */
+const V = 'duell-2026-12-11-2359';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

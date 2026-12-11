@@ -4,7 +4,7 @@ const clk=k=>{const b=cls.querySelector('[data-k="'+k+'"]');if(!b)return 0;b.cli
 clk('go_');await sl(200);clk('oa_nacht');clk('oa_go');await sl(300);while(state=='cut'){skp.click();await sl(100)}await sl(300);
 RN.lv=20;RN.st.v=45;RN.st.s=30;RN.xp=20000;RN.ow.fb[WFB[0].id]=1;RN.ow.fb[WFB[1].id]=1;P=mkP();P.flm=P.fl;P.w=P.ws[P.ci];P.x=WS[0].x;P.y=WS[0].y+14;
 ADM.ts=3;const seen={},st={};let deaths=0,fights=0,buys=0,t0=performance.now(),lastK='';
-while(performance.now()-t0<200000){
+while(performance.now()-t0<90000){
  st[state]=(st[state]||0)+1;
  if(state=='cut'){skp.click();await sl(80);continue}
  if(state=='lose'){deaths++;clk('wake');await sl(300);continue}

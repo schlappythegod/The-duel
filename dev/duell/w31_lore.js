@@ -125,7 +125,7 @@ function loreStones(N){LST2=[];var r=srng(((WGS>0?WGS:7331)^0x1a2b3c)>>>0),taken
   if(Math.hypot(px-SEAL.x,py-SEAL.y)<150)ok=0;return ok}
  function nearRoad(tx,ty){for(var y=ty-2;y<=ty+2;y++)for(var x=tx-2;x<=tx+2;x++)if(TM[y*N+x]==1)return 1;return 0}
  LST.forEach(function(d){var ri=-1;RG.forEach(function(g,k){if(g.k==d[0])ri=k});if(ri<0)return;var g=RG[ri],best=null;
-  for(var q=0;q<500&&!best;q++){var a=r()*6.283,rr=(g.cave?6:8)+r()*(g.cave?22:44),tx=Math.round(g.c[0]+Math.cos(a)*rr),ty=Math.round(g.c[1]+Math.sin(a)*rr);
+  for(var q=0;q<500&&!best;q++){var a=r()*6.283,rr=(g.cave?6:8)+r()*(g.cave?22:44)*WK,tx=Math.round(g.c[0]+Math.cos(a)*rr),ty=Math.round(g.c[1]+Math.sin(a)*rr);
    if(g.cave&&CAV.nodes.length){var nd=CAV.nodes[Math.floor(r()*CAV.nodes.length)];tx=nd.p[0]+Math.round((r()-.5)*6);ty=nd.p[1]+Math.round((r()-.5)*6)}
    if(tx<4||ty<4||tx>N-5||ty>N-5||RGN[ty*N+tx]!=ri||!freeT(tx,ty))continue;if(q<300&&!g.cave&&!nearRoad(tx,ty))continue;best=[tx*8+4,ty*8+4]}
   if(best){taken.push(best);LST2.push({id:'ls'+LST2.length,x:best[0],y:best[1],l:d[1],ty:d[2]})}})}

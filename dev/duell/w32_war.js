@@ -141,7 +141,7 @@ var _kwWE2=wE;wE=function(e,d,dt){if(e.hunt){e.ag=1;if(e.al>0)e.al-=dt;if(d>330)
 var PATR={moon:[['wolfk','wolfk','horn'],2],bloom:[['wolfk','horn'],1],storm:[['ogre'],2],ice:[['ogre','wolf'],2],sand:[['sspae','sspae','leere'],2],hoehle:[['sspae','leere'],2],
  war:[['fsold','fsold','farm'],2],tor:[['fsold','farm'],1],kueste:[['msold','kult'],2],sumpf:[['asas','asch'],2],grab:[['fsold','farm'],1],ruin:[['kult','leere'],1],ash:[['asas','asch'],1],blood:[['ogre','wolfk'],1]};
 var _kwWP=wgPost;wgPost=function(N,snap){_kwWP(N,snap);try{var r=srng(((WGS>0?WGS:7331)^0x2f00d)>>>0);
- RG.forEach(function(g,ri){var pd=PATR[g.k];if(!pd)return;for(var k=0;k<pd[1];k++){for(var q=0;q<200;q++){var a=r()*6.283,rr=(g.cave?6:10)+r()*(g.cave?24:40),tx=Math.round(g.c[0]+Math.cos(a)*rr),ty=Math.round(g.c[1]+Math.sin(a)*rr);
+ RG.forEach(function(g,ri){var pd=PATR[g.k];if(!pd)return;for(var k=0;k<pd[1];k++){for(var q=0;q<200;q++){var a=r()*6.283,rr=(g.cave?6:10)+r()*(g.cave?24:40)*WK,tx=Math.round(g.c[0]+Math.cos(a)*rr),ty=Math.round(g.c[1]+Math.sin(a)*rr);
    if(g.cave&&CAV.nodes.length){var nd=CAV.nodes[Math.floor(r()*CAV.nodes.length)];tx=nd.p[0];ty=nd.p[1]}
    if(tx<4||ty<4||tx>N-5||ty>N-5)continue;var i=ty*N+tx;if(!RCH[i]||RGN[i]!=ri||SOL[i]||KC[i])continue;var px=tx*8+4,py=ty*8+4,bad=0;WS.forEach(function(s){if(Math.hypot(s.x-px,s.y-py)<110)bad=1});WNP.forEach(function(s){if(Math.hypot(s.x-px,s.y-py)<90)bad=1});
    WFB.forEach(function(s){if(Math.hypot(s.x-px,s.y-py)<60)bad=1});WBA.forEach(function(s){if(Math.hypot(s.gx-px,s.gy-py)<80)bad=1});if(bad)continue;

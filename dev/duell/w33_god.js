@@ -57,7 +57,7 @@ var _gdAD=arenaDraw;arenaDraw=function(){if(!OW&&B&&B.ix==24)try{godSky()}catch(
 var GODNEXT=0;
 var _gdSC=startCut;startCut=function(k,done,o){if(k=='end'&&GODNEXT){GODNEXT=0;_gdSC('godcut',function(){godFight()},o);return}_gdSC(k,done,o)};
 function godFight(){if(!RN||!RN.ow)return;RN.ow.f={k:'god',id:24,ix:24,tier:4,rx:GODR.x,ry:GODR.y+26};RN.ow.ps=null;setAct(null);joy=null;MAPO=0;reset();if(state=='play'&&ov.innerHTML)ov.innerHTML='<b style="color:#c8b8ff">DER STERNENHIRTE</b><br>Solmareth<br><small>Jenseits der Sterne</small>'}
-var GODR={x:804,y:660};
+var GODR={x:TX*8+4,y:(TY-9)*8+4};
 var _gdFW=fightWon;fightWon=function(){var f=RN.ow&&RN.ow.f;if(f&&f.k=='god'){godWon();return}if(f&&f.k=='mb'&&B&&B.ix==3&&!RN.ow.gd)GODNEXT=1;_gdFW();GODNEXT=0};
 function godWon(){RN.ow.gd=1;RN.godN=(RN.godN||0)+1;loreAdd('s1',1);loreAdd('s2',1);var d=RN.drop;RN.drop=null;var s=d?addW(d):'';RN.ow.f=null;RN.ow.ps=null;save();
  var nt=Object.keys(RN.mtr||{}).length,h='<div class=vh><b>DAS ENDE DER HERDE</b><small>Der Hirte ist gefallen. Das Erste Feuer brennt auf dem Thron – hell genug, um es zwischen den Sternen zu sehen. Was tust du damit?</small></div>';
