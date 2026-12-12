@@ -20,6 +20,7 @@ Samsung-Handy. Er schreibt Englisch oder Deutsch; im Spiel bleibt alles Deutsch.
     der Thronbezirk um (100,88) bleibt in Originalgröße. Alte Spielstände werden einmalig umgerechnet (`RN.ow.wk`).
   - `w31_lore.js` (Chronik, Inschriften, Waffenlore, Neun Kronen = Akrostichon SOLMARETH), `w32_war.js` (Völker, Schlachten,
     Ansehen/Titel), `w33_god.js` (Endgott Solmareth, Sternenriss am Thron, drei Enden), `w34_hires.js` (Figuren-Sprites per Scale2x/3x feiner).
+  - `w00_perf.js` (vorne im ersten Script: alle 2D-Canvas CPU-gestützt, gegen GPU-Rücklesen der riesigen Weltkarte), `w35_perf.js` (Licht in halber Auflösung mit Sprite-Cache, Sprites vorbauen, Sparmodus `LOWQ` bei <40 FPS).
   - Wichtig: Hüll-Variablen (`var _xyz=fn`) teilen sich einen globalen Namensraum – pro Modul ein eigenes Präfix nehmen!
   - `build.py` → `dev/duell/index.html` (Fassung für das claude.ai-Artefakt)
   - `pwa_build.py` → `dev/duell/app/` (PWA-Fassung mit Manifest, `window.DUELL_PWA=1`, `DUELL_VER`)
@@ -29,7 +30,7 @@ Samsung-Handy. Er schreibt Englisch oder Deutsch; im Spiel bleibt alles Deutsch.
 
 ## Bauen & veröffentlichen
 1. Arbeitsordner anlegen: `cp -r dev/duell /home/claude/duell && cp -r dev/tests /home/claude/tests && (cd /home/claude/tests && npm i)`
-2. Ändern in `/home/claude/duell` (neue Funktionen am besten als neues Modul `w35_….js`, in `build.py` eintragen).
+2. Ändern in `/home/claude/duell` (neue Funktionen am besten als neues Modul `w36_….js`, in `build.py` eintragen).
 3. Testen (Tests mit `../duell/index.html`).
 4. `SITE=<Pfad dieses Repos> sh /home/claude/duell/deploy.sh "Beschreibung"` – baut, kopiert App + Quellen,
    pusht `main` **und** `main:gh-pages` (Pages veröffentlicht vom Zweig gh-pages).
