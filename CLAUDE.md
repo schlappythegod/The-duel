@@ -21,7 +21,10 @@ Samsung-Handy. Er schreibt Englisch oder Deutsch; im Spiel bleibt alles Deutsch.
   - `w31_lore.js` (Chronik, Inschriften, Waffenlore, Neun Kronen = Akrostichon SOLMARETH), `w32_war.js` (Völker, Schlachten,
     Ansehen/Titel), `w33_god.js` (Endgott Solmareth, Sternenriss am Thron, drei Enden), `w34_hires.js` (Figuren-Sprites per Scale2x/3x feiner).
   - `w00_perf.js` (vorne im ersten Script: alle 2D-Canvas CPU-gestützt, gegen GPU-Rücklesen der riesigen Weltkarte), `w35_perf.js` (Licht in halber Auflösung mit Sprite-Cache, Sprites vorbauen, Sparmodus `LOWQ` bei <40 FPS).
-  - Wichtig: Hüll-Variablen (`var _xyz=fn`) teilen sich einen globalen Namensraum – pro Modul ein eigenes Präfix nehmen!
+  - `w36_perf2.js`: 60-Bilder-Deckel für 120-Hz-Handys, Ladeschirm „Die Welt erwacht …“ vor dem Weltbau (Fortsetzen + Ende des Intros),
+    ⚙ → System → Grafik: Schnell-Modus (`GFXF`) und Leistungsanzeige (FPS, Logik/Bild/Licht in ms), Versionsnummer.
+  - Wichtig: ALLE globalen Namen (Hüll-Variablen `var _xyz=fn`, aber auch normale `var`/`function`) teilen sich einen Namensraum –
+    pro Modul ein eigenes Präfix nehmen und neue Namen vorher in `index.html` suchen (z. B. war `PREW` schon von den Zwischensequenzen belegt)!
   - `build.py` → `dev/duell/index.html` (Fassung für das claude.ai-Artefakt)
   - `pwa_build.py` → `dev/duell/app/` (PWA-Fassung mit Manifest, `window.DUELL_PWA=1`, `DUELL_VER`)
   - `mkicons.py` (Pixel-Symbol „Aschenritter“), `deploy.sh` (bauen, kopieren, committen, pushen)
@@ -30,7 +33,7 @@ Samsung-Handy. Er schreibt Englisch oder Deutsch; im Spiel bleibt alles Deutsch.
 
 ## Bauen & veröffentlichen
 1. Arbeitsordner anlegen: `cp -r dev/duell /home/claude/duell && cp -r dev/tests /home/claude/tests && (cd /home/claude/tests && npm i)`
-2. Ändern in `/home/claude/duell` (neue Funktionen am besten als neues Modul `w36_….js`, in `build.py` eintragen).
+2. Ändern in `/home/claude/duell` (neue Funktionen am besten als neues Modul `w37_….js`, in `build.py` eintragen).
 3. Testen (Tests mit `../duell/index.html`).
 4. `SITE=<Pfad dieses Repos> sh /home/claude/duell/deploy.sh "Beschreibung"` – baut, kopiert App + Quellen,
    pusht `main` **und** `main:gh-pages` (Pages veröffentlicht vom Zweig gh-pages).
